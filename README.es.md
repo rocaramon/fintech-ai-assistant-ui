@@ -28,14 +28,9 @@ El chat también muestra las transacciones citadas, el aviso de revisión humana
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-  A["React · Chat"] -->|"Petición tipada"| B["Fetch API"]
-  B -->|"POST /api/version/assistant"| C["Proxy de desarrollo Vite · 5173"]
-  C -->|"HTTP · 8080"| D["Spring Boot + Spring AI"]
-  D -->|"Answer en JSON mediante el proxy"| B
-  B -->|"setMessages"| E["Historial en React"]
-```
+![Arquitectura ilustrada del frontend bancario](docs/diagrams/architecture-overview-es.svg)
+
+*Interfaz ilustrativa y respuesta esperada basada en datos sintéticos. No es una captura de ejecución.*
 
 React controla la presentación, el estado del formulario y el historial visible. TypeScript define los contratos de datos. Vite proporciona el servidor de desarrollo, el proxy de la API y la compilación de producción. Java controla la consulta de movimientos, la recuperación de políticas y la orquestación del modelo. El frontend no duplica el procesamiento financiero ni la lógica de negocio.
 
@@ -187,8 +182,9 @@ fintech-ai-assistant-ui/
 ├── index.html
 ├── vite.config.ts
 ├── tsconfig.json
-├── docs/tutorial/
-│   └── follow-along.md / follow-along.es.md
+├── docs/
+│   ├── diagrams/     architecture-overview-en.svg / architecture-overview-es.svg
+│   └── tutorial/     follow-along.md / follow-along.es.md
 └── src/
     ├── main.tsx
     ├── App.tsx
@@ -234,6 +230,13 @@ La compilación de producción genera archivos estáticos en `dist/`. El servido
 - Autenticación, historial persistente y despliegue productivo quedan deliberadamente fuera del laboratorio.
 
 [Guía Follow along](docs/tutorial/follow-along.es.md) · [Proyecto backend](https://github.com/rocaramon/fintech-ai-assistant/blob/main/README.es.md) · [Pruebas frontend](src/App.test.tsx)
+
+## Proyectos relacionados
+
+| Proyecto | Responsabilidad |
+|---|---|
+| [Fintech AI Assistant](https://github.com/rocaramon/fintech-ai-assistant/blob/main/README.es.md) | Backend Java + Spring AI: Tool Calling, memoria, RAG, evaluación y observabilidad. |
+| [Fintech AI Assistant UI](https://github.com/rocaramon/fintech-ai-assistant-ui/blob/main/README.es.md) | Frontend React + TypeScript: componentes, estado, integración REST y pruebas. Laboratorio de 60 minutos. |
 
 ## Referencias
 
