@@ -28,14 +28,9 @@ The chat also exposes cited transaction IDs, a human-review flag when returned b
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  A["React · Chat"] -->|"Typed request"| B["Fetch API"]
-  B -->|"POST /api/version/assistant"| C["Vite development proxy · 5173"]
-  C -->|"HTTP · 8080"| D["Spring Boot + Spring AI"]
-  D -->|"Answer JSON via proxy"| B
-  B -->|"setMessages"| E["React message history"]
-```
+![Illustrated banking frontend architecture](docs/diagrams/architecture-overview-en.svg)
+
+*Illustrative interface and expected answer based on synthetic data, not an execution screenshot. The live UI is in Spanish.*
 
 React owns presentation, form state and the visible message history. TypeScript defines data contracts. Vite provides the local development server, API proxy and production build. Java owns transaction search, policy retrieval and model orchestration. No business or financial processing is duplicated in the frontend.
 
@@ -187,8 +182,9 @@ fintech-ai-assistant-ui/
 ├── index.html
 ├── vite.config.ts
 ├── tsconfig.json
-├── docs/tutorial/
-│   └── follow-along.md / follow-along.es.md
+├── docs/
+│   ├── diagrams/     architecture-overview-en.svg / architecture-overview-es.svg
+│   └── tutorial/     follow-along.md / follow-along.es.md
 └── src/
     ├── main.tsx
     ├── App.tsx
@@ -234,6 +230,13 @@ The production build generates static files in `dist/`. A production host must s
 - Authentication, persistent history and production deployment are deliberately outside the lab.
 
 [Follow along](docs/tutorial/follow-along.md) · [Backend project](https://github.com/rocaramon/fintech-ai-assistant) · [Frontend tests](src/App.test.tsx)
+
+## Related projects
+
+| Project | Responsibility |
+|---|---|
+| [Fintech AI Assistant](https://github.com/rocaramon/fintech-ai-assistant) | Java + Spring AI backend: tool calling, memory, RAG, evaluation and observability. |
+| [Fintech AI Assistant UI](https://github.com/rocaramon/fintech-ai-assistant-ui) | React + TypeScript frontend: components, state, REST integration and testing. A 60-minute lab. |
 
 ## References
 
